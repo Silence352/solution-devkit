@@ -1,0 +1,7 @@
+name: rapid-deployment-of-baota-panel
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  formal: rapid-deployment-of-baota-panel-cn-north-4.tf.json
+  test: rapid-deployment-of-baota-panel-cn-north-4-test.tf.json

@@ -1,0 +1,6 @@
+name: webhook-svc
+site: china
+region: cn-east-3
+language: zh
+deliverables:
+  - userdata/install-app.sh

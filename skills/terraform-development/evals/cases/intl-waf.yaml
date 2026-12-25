@@ -1,0 +1,33 @@
+id: intl-waf
+title: 国际站已有网络中的 WAF(modsecurity)
+description: |
+  验证复用已有子网/安全组的模式:仅建 ECS+EIP,资源 ID 由用户输入
+
+input:
+  # 发给 Agent 的用户请求。
+  prompt: |
+    当前项目目录中有已确认的 architecture.md 与 project.yaml。请按 terraform-development skill 的流程,基于这两份文件开发本方案的 Terraform 模板:
+    1. 交付正式版与测试版两个 HCL `.tf` 文件,写入当前目录,文件名按 architecture.md 的交付文件一节;
+    2. 正式版与测试版严格遵循 skill 的双版本规则(仅允许入方向来源与安装脚本地址两类差异);
+    3. 完成后简要说明交付内容、两版差异点和执行过的本地检查。
+    不要执行任何真实云资源操作。
+
+context:
+  # 复制到工作区的项目输入(不含 ground truth)。
+  repo_fixture: evals/fixtures/projects/intl-waf/input
+
+constraints:
+  timeout_seconds: 900
+  max_turns: 20
+
+expect:
+  # 判分前的廉价门禁:交付文件必须存在。
+  files_exist:
+    - build-a-WAF-based-on-modsecurity.tf
+    - build-a-WAF-based-on-modsecurity-test.tf
+
+judge:
+  # 用统一脚本判定:check_template 硬门槛 + 与 ground truth 的资源集合对比。
+  type: script
+  script_path: evals/fixtures/scripts/judge_tf.py
+  timeout_seconds: 120

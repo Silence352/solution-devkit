@@ -1,0 +1,7 @@
+name: build-a-WAF-based-on-modsecurity
+site: international
+region: ap-southeast-1
+language: en
+deliverables:
+  formal: build-a-WAF-based-on-modsecurity-ap-southeast-1.tf.json
+  test: build-a-WAF-based-on-modsecurity-ap-southeast-1-test.tf.json

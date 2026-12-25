@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "pageType": "detail",
+  "pageUrl": "https://www.huaweicloud.com/solution/implementations/quickly-build-a-cross-platform-ai-memory-system.html",
+  "content": {
+    "seo": {
+      "title": "快速搭建跨平台AI记忆系统-华为云",
+      "keywords": "AI记忆系统,Mem0,MCP网关,Flexus云服务器",
+      "description": "在华为云 Flexus 云服务器 X 实例上搭建 Mem0 记忆服务和 MCP 网关，为智能体保留跨会话上下文。"
+    },
+    "navigation": {
+      "title": "解决方案实践",
+      "items": [
+        {
+          "name": "快速搭建跨平台的AI记忆系统",
+          "isBlank": false,
+          "url": ""
+        },
+        {
+          "name": "",
+          "url": "",
+          "isBlank": false
+        }
+      ]
+    },
+    "banner": {
+      "title": "快速搭建跨平台的AI记忆系统",
+      "titleMb": "快速搭建跨平台的AI记忆系统",
+      "description": "在华为云 Flexus 云服务器 X 实例上自托管 Mem0 和 MCP 网关，让兼容客户端在多轮对话与任务中读写长期记忆，并通过 Dashboard 管理记忆。",
+      "descriptionMb": "在 Flexus 云服务器 X 实例上部署 Mem0 和 MCP 网关，为智能体提供跨会话记忆。",
+      "targetAudience": "智能体应用开发者 | 需要自托管记忆服务的团队 | 需要通过 MCP 接入记忆的应用",
+      "buttons": [
+        {
+          "text": "开始部署",
+          "link": "https://www.huaweicloud.com/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html",
+          "target": "_blank",
+          "type": "primary",
+          "buttonMode": "link"
+        },
+        {
+          "text": "部署指南",
+          "link": "https://support.huaweicloud.com/aims-aislt/aims_01.html",
+          "target": "_blank",
+          "type": "secondary",
+          "buttonMode": "link"
+        }
+      ],
+      "buttonsMb": [
+        {
+          "text": "开始部署",
+          "link": "https://www.huaweicloud.com/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html",
+          "target": "_self",
+          "type": "primary",
+          "buttonMode": "link"
+        },
+        {
+          "text": "部署指南",
+          "link": "https://support.huaweicloud.com/aims-aislt/aims_01.html",
+          "target": "_blank",
+          "type": "secondary",
+          "buttonMode": "link"
+        }
+      ]
+    },
+    "cards": {
+      "scene": [
+        {
+          "title": "跨会话助手",
+          "description": "为助手保存用户偏好与任务背景，后续会话可以检索相关记忆。"
+        },
+        {
+          "title": "团队经验复用",
+          "description": "将应用积累的经验集中存入记忆服务，供后续任务检索和使用。"
+        },
+        {
+          "title": "自托管记忆服务",
+          "description": "在团队自己的云资源中部署 Mem0，集中管理记忆数据和服务配置。"
+        }
+      ],
+      "advantages": [
+        {
+          "title": "可自托管",
+          "description": "Mem0 部署在自己的 Flexus 云服务器 X 实例上，可通过 Dashboard 管理记忆。"
+        },
+        {
+          "title": "自动化部署",
+          "description": "一键部署流程创建所需云资源，并启动 Mem0 服务和 MCP 网关。"
+        },
+        {
+          "title": "可配置模型",
+          "description": "支持通过 OpenAI 兼容接口配置 Embedding 模型和大语言模型。"
+        }
+      ],
+      "extensions": [
+        {
+          "title": "快速搭建 Dify 应用开发平台",
+          "description": "在华为云搭建低代码大模型应用开发平台。",
+          "buttons": [
+            {
+              "text": "查看详情",
+              "link": "https://www.huaweicloud.com/solution/implementations/building-a-dify-llm-application-development-platform.html",
+              "target": "_blank"
+            }
+          ]
+        },
+        {
+          "title": "快速部署 OpenClaw",
+          "description": "了解如何在 Flexus 云服务器 X 实例上部署 OpenClaw。",
+          "buttons": [
+            {
+              "text": "查看详情",
+              "link": "https://www.huaweicloud.com/solution/implementations/building-clawdbot-agents.html",
+              "target": "_blank"
+            }
+          ]
+        },
+        {
+          "title": "部署 Hermes Agent",
+          "description": "了解在华为云上搭建 Hermes Agent 的方案。",
+          "buttons": [
+            {
+              "text": "查看详情",
+              "link": "https://www.huaweicloud.com/solution/implementations/deploying-hermes-agent.html",
+              "target": "_blank"
+            }
+          ]
+        }
+      ]
+    },
+    "architecture": {
+      "title": "架构与部署",
+      "tabs": [
+        {
+          "image": "https://support.huaweicloud.com/aims-aislt/zh-cn_image_0000002750490713.jpg",
+          "imageAlt": "跨平台 AI 记忆系统架构图",
+          "descriptionTitle": "部署描述",
+          "description": "方案通过一台 Flexus 云服务器 X 实例运行 Mem0、Dashboard、MCP 适配层和 Nginx，使用 VPC 隔离网络，并通过弹性公网 IP 提供公网连接。",
+          "items": [
+            {
+              "title": "Flexus 云服务器 X 实例：",
+              "description": "运行 Mem0 服务、管理界面及网关组件。"
+            },
+            {
+              "title": "虚拟私有云 VPC：",
+              "description": "为部署实例提供隔离的网络环境。"
+            },
+            {
+              "title": "弹性公网 IP EIP：",
+              "description": "为实例提供公网访问能力。"
+            }
+          ],
+          "price": "￥0.702",
+          "priceDescription": "方案页按默认规格运行 1 小时展示预估费用。各资源计费规则见《资源和成本规划》，实际费用以账单为准。",
+          "duration": "部署时长：10分钟",
+          "button": {
+            "text": "开始部署",
+            "link": "https://www.huaweicloud.com/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+schema_version: v1alpha1
+
+environment:
+  # 纯文本生成型 skill,无需沙箱。
+  type: none
+
+skills:
+  # 被测 skill 只装自身;evals/ 永远不装,ground truth 对 Agent 不可见。
+  - source: local_path
+    path: .
+    include: [SKILL.md, "references/**", "scripts/**"]
+
+engine:
+  # 执行引擎与模型:opencode + opengw deepseek-v4.1-flash。
+  name: opencode
+  model:
+    provider: opengw
+    name: deepseek-v4.1-flash-1017
+    base_url: https://opengw.clouddeveloper.club/v1
+
+cases:
+  # 10 个评测 case。
+  files:
+    - evals/cases/intl-single-ecs.yaml
+    - evals/cases/china-single-ecs.yaml
+    - evals/cases/china-ha-cluster.yaml
+    - evals/cases/china-serverless.yaml
+    - evals/cases/intl-waf.yaml
+    - evals/cases/china-ha-es.yaml
+    - evals/cases/intl-dify.yaml
+    - evals/cases/intl-deepseek.yaml
+    - evals/cases/china-obs-nginx.yaml
+    - evals/cases/intl-wordpress.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 20
+    expect:
+      exit_code: 0
+
+report:
+  # 运行后产出 json 与 html 报告。
+  formats: [json, html]

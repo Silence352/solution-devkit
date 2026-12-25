@@ -1,0 +1,13 @@
+{
+ "must_contain": [
+  "mirrors.huaweicloud.com/docker-ce",
+  "registry-mirrors",
+  "systemctl restart docker",
+  "health",
+  "ACCELERATOR"
+ ],
+ "must_not_contain": [
+  "docker.1ms.run",
+  "b4a1f63a156e435f9aeb797bdf515250"
+ ]
+}

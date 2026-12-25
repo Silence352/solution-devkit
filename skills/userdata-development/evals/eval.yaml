@@ -1,0 +1,36 @@
+schema_version: v1alpha1
+
+environment:
+  # 纯文本生成型 skill,无需沙箱。
+  type: none
+
+skills:
+  # 被测 skill 只装自身;evals/ 永远不装。
+  - source: local_path
+    path: .
+    include: [SKILL.md, "references/**", "scripts/**"]
+
+engine:
+  # 执行引擎与模型:opencode + opengw deepseek-v4.1-flash。
+  name: opencode
+  model:
+    provider: opengw
+    name: deepseek-v4.1-flash-1017
+    base_url: https://opengw.clouddeveloper.club/v1
+
+cases:
+  # 5 个评测 case。
+  files:
+    - evals/cases/china-docker-compose.yaml
+    - evals/cases/intl-docker-compose.yaml
+    - evals/cases/ollama-model-deploy.yaml
+    - evals/cases/systemd-app.yaml
+    - evals/cases/hwsac-progress.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 20
+    expect:
+      exit_code: 0
+
+report:
+  formats: [json, html]

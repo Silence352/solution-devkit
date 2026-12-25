@@ -1,0 +1,7 @@
+interface:
+  display_name: "方案页构建器"
+  short_description: "文档 + 模板 → 方案详情页/部署页 JSON"
+  default_prompt: "Use $solution-page-skill to turn these solution documents and page templates into detail.json and deployment.json."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+{
+ "must_contain": [
+  "systemctl",
+  "ExecStart"
+ ],
+ "must_not_contain": [
+  "docker"
+ ]
+}

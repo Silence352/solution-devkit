@@ -1,0 +1,6 @@
+interface:
+  display_name: "方案需求分析"
+  short_description: "从项目资料整理华为云方案架构草案"
+  default_prompt: "使用 $solution-analysis 分析当前华为云解决方案项目并整理架构草案。"
+policy:
+  allow_implicit_invocation: true

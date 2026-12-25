@@ -1,0 +1,6 @@
+interface:
+  display_name: "Terraform 开发"
+  short_description: "按双版本规则开发华为云 Terraform 模板"
+  default_prompt: "使用 $terraform-development 根据已确认的架构方案开发正式版和测试版 Terraform。"
+policy:
+  allow_implicit_invocation: true

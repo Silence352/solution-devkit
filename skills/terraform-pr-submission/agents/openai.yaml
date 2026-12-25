@@ -1,0 +1,3 @@
+interface:
+  display_name: "Terraform PR 提交"
+  short_description: "提交 Terraform 模板 PR 并记录生产 OBS 链接"

@@ -1,0 +1,6 @@
+name: deepseek-r1
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  - userdata/install-model.sh

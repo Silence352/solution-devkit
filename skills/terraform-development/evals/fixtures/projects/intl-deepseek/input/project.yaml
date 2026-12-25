@@ -1,0 +1,7 @@
+name: building-a-deepseek-inference-system
+site: international
+region: ap-southeast-1
+language: zh
+deliverables:
+  formal: building-a-deepseek-inference-system-ap-southeast-1.tf.json
+  test: building-a-deepseek-inference-system-ap-southeast-1-test.tf.json

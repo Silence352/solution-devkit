@@ -1,0 +1,149 @@
+{
+  "seo": {
+    "title": "跨应用跨平台的AI记忆系统部署-华为云",
+    "keywords": "AI记忆系统,智能体,快速部署",
+    "description": "介绍如何在华为云快速部署跨应用、跨平台的 AI 记忆系统。"
+  },
+  "mainContent": {
+    "title": "【部署教程草稿】快速搭建跨应用跨平台的AI记忆系统",
+    "noticeHtml": "<p><span style=\"color: rgb(25, 25, 25);\"><strong><span style=\"font-size: 18px;\">部署须知</span></strong></span></p>\n<ol>\n<li style=\"font-size: 14px;\"><span style=\"font-size: 14px;\"><span style=\"color: rgb(25, 25, 25);\">开始实操前，请先完成<span style=\"color: rgb(20, 118, 255);\"><a target=\"_blank\" href=\"https://account.huaweicloud.com/intl/zh-cn/usercenter/#/accountindex/accountInfo\" class=\"por-link\" style=\"color: rgb(20, 118, 255);\" rel=\"noopener\">实名认证<img src=\"https://res-static.hc-cdn.cn/cloudbu-site/china/zh-cn/图标/链接2.png\" style=\"width: 16px; height: 16px; margin-bottom: -3px; margin-left: 4px;\"></a></span></span><span style=\"color: rgb(25, 25, 25);\"></span></span></li>\n<li style=\"font-size: 14px;\"><span style=\"font-size: 14px;\"><span style=\"color: rgb(25, 25, 25);\">如果您使用IAM子账号进行实操，需确保已完成<span style=\"color: rgb(20, 118, 255);\"><a target=\"_blank\" href=\"https://support.huaweicloud.com/intl/zh-cn/usermanual-iam/iam_01_0652.html\" class=\"por-link\" style=\"color: rgb(20, 118, 255);\" rel=\"noopener\">权限策略授权<img src=\"https://res-static.hc-cdn.cn/cloudbu-site/china/zh-cn/图标/链接2.png\" style=\"width: 16px; height: 16px; margin-bottom: -3px; margin-left: 4px;\"></a></span></span><span style=\"color: rgb(25, 25, 25);\"></span></span></li>\n<li style=\"font-size: 14px;\"><span style=\"color: rgb(25, 25, 25); font-size: 14px;\">实操结束后，若您无需保留资源。请参考教程进行资源释放</span></li>\n</ol>",
+    "estimateHtml": "<p><span style=\"font-size: 18px; color: rgb(25, 25, 25);\"><strong>预估费用</strong></span></p>\n<p style=\"display: flex; align-items: baseline;\"><span style=\"color: rgb(199, 0, 11); margin: 0px; font-weight: bold; font-size: 18px;\"></span><span style=\"color: rgb(128, 128, 128);\">（预估费用仅供参考，具体请参考华为云官网价格详情，实际收费以账单为准。）</span></p>\n<p style=\"display: flex; align-items: baseline;\"><span style=\"color: rgb(25, 25, 25);\"></span></p>\n",
+    "actionUrl": "https://console-intl.huaweicloud.com/rf/?region=ap-southeast-3&locale=en-us#/console/stack/stackCreate?templateUrl=https://documentation-samples-4.obs.ap-southeast-3.myhuaweicloud.com/solution-as-code-moudle/quickly-build-a-cross-platform-ai-memory-system/quickly-build-a-cross-platform-ai-memory-system.tf&stackName=quickly-build-a-cross-platform-ai-memory-system&stackDescription=Quickly%20Build%20a%20Cross-Platform%20AI%20Memory%20System",
+    "launchTitle": "基于Flexus X实例快速搭建跨应用跨平台的AI记忆系统"
+  },
+  "navbar": {
+    "breadcrumbs": [
+      {
+        "text": "解决方案实践",
+        "url": "https://www.huaweicloud.com/intl/zh-cn/solution/reference-architecture.html"
+      },
+      {
+        "text": "基于Flexus X实例快速搭建跨应用跨平台的AI记忆系统",
+        "url": "https://www.huaweicloud.com/https://www.huaweicloud.com/intl/zh-cn/solution/reference-architecture.htmlsolution/implementations/quickly-build-a-cross-platform-ai-memory-system.html"
+      },
+      {
+        "text": "在线部署",
+        "url": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html"
+      }
+    ],
+    "rightAction": {
+      "text": "退出操作模式",
+      "url": "https://www.huaweicloud.com/https://www.huaweicloud.com/intl/zh-cn/solution/reference-architecture.htmlsolution/implementations/quickly-build-a-cross-platform-ai-memory-system.html"
+    }
+  },
+  "sidebar": {
+    "title": "操作手册",
+    "applicationTitle": "",
+    "steps": [
+      {
+        "title": "方案概览",
+        "sourceType": "remoteHtml",
+        "htmlUrl": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_01.html",
+        "cssUrl": "https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/zh-cn/support/resource/framework/v3/css/index_revision.css?20240716&sttl=3.0.71",
+        "markdownContent": "## 方案概览\n本方案旨在通过华为云Flexus云服务器X实例高效部署和运行Hermes Agent。Hermes Agent基于大语言模型构建的开源智能体框架，旨在让开发者能够更轻松地构建、部署和管理具备自主决策能力的智能体。\n\n### 前置条件\n快速搭建Hermes Agent[准备工作](https://support.huaweicloud.com/hermes-aislt/hermes_04.html)\n\n### 方案架构\n该解决方案帮助您快速搭建Hermes Agent。\n\n图1 方案架构图\n![image](https://support.huaweicloud.com/hermes-aislt/zh-cn_image_0000002540924412.png)"
+      },
+      {
+        "title": "资源与成本规划",
+        "sourceType": "remoteHtml",
+        "htmlUrl": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_02.html",
+        "cssUrl": "https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/zh-cn/support/resource/framework/v3/css/index_revision.css?20240716&sttl=3.0.71",
+        "markdownContent": ""
+      },
+      {
+        "title": "快速部署",
+        "sourceType": "remoteHtml",
+        "htmlUrl": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_05.html",
+        "cssUrl": "https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/zh-cn/support/resource/framework/v3/css/index_revision.css?20240716&sttl=3.0.71",
+        "markdownContent": "## 一键部署\n本章节帮助用户高效地部署“快速搭建Hermes Agent”方案。一键部署该方案时，参照本章节中的步骤和说明进行操作，即可完成快速部署。\n\n1.单击左侧开始部署按钮，进入[购买页面](https://console.huaweicloud.com/unibuy-flexus/?region=cn-north-4#/buy/flexusMix/hermes-agent)，浏览Flexus云服务器X实例设置，配置服务器密码\n\n图2 Flexus云服务器X实例设置\n![image](https://svc-lab.connect.huaweicloud.com/sandbox-base-path/xacfpbvshn/step-path/e6c9824d2b4e4e61b522e641c71777de.png)\n\n2.单击“一键部署”，系统将通过自动支付完成扣款，请确保账户余额充足。\n若需更改其他方案设置，请参考[参数配置](https://support.huaweicloud.com/hermes-aislt/hermes_05.html)。\n\n```verilog\n注意：\n创建新账户或账户余额不足时，请进入“费用中心-[充值]”页面进行充值。具体请参见账户充值。\n若选择了包年/包月计费模式，因账户余额不足导致自动支付失败，请进入“费用中心-[待支付订单]”页面，手动完成费用支付。\n```\n\n3.一键部署后自动跳转至资源栈详情页面。\n待“事件”页面出现“Apply required resource success”，表示该解决方案已经部署完成。\n\n图3 部署完成\n![image](https://support.huaweicloud.com/hermes-aislt/zh-cn_image_0000002541077460.png)\n\n```verilog\n说明：\n请耐心等待5~10分钟左右（受网络波动影响），待应用下载成功后，即可正常使用，具体请参见开始使用。\n```"
+      },
+      {
+        "title": "开始使用",
+        "sourceType": "remoteHtml",
+        "htmlUrl": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_06.html",
+        "cssUrl": "https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/zh-cn/support/resource/framework/v3/css/index_revision.css?20240716&sttl=3.0.71",
+        "markdownContent": "## 开始使用\n您已成功部署快速搭建Hermes Agent，我们建议您参考以下文档，开始构建AI应用。\n\n[Hermes Agent的模型配置](https://support.huaweicloud.com/hermes-aislt/hermes_06.html#section1)\n\n[Hermes Agent的机器人配置(飞书)](https://support.huaweicloud.com/hermes-aislt/hermes_06.html#section2)\n\n[手动创建飞书机器人配置(可选)](https://support.huaweicloud.com/hermes-aislt/hermes_06.html#section3)"
+      },
+      {
+        "title": "快速卸载",
+        "sourceType": "remoteHtml",
+        "htmlUrl": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_07.html",
+        "cssUrl": "https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/zh-cn/support/resource/framework/v3/css/index_revision.css?20240716&sttl=3.0.71",
+        "markdownContent": "## 快速卸载(可选)\n方案部署体验完成后，若您无需保留资源，可以参考以下步骤快速卸载。\n\n1.登录[资源编排RFS资源栈](https://console.huaweicloud.com/rf/?region=cn-north-4#/console/stack/stacklist)，找到该方案创建的资源栈，单击资源栈名称右侧“删除”按钮。\n\n图5 一键卸载\n\n![image](https://support.huaweicloud.com/hermes-aislt/zh-cn_image_0000002571563431.png)\n\n2.在弹出的删除资源栈确定框中，删除方式选择删除资源，输入Delete，单击“确定”，即可卸载方案。\n\n图6 删除资源栈确认\n\n![image](https://support.huaweicloud.com/hermes-aislt/zh-cn_image_0000002540919418.png)"
+      }
+    ],
+    "prevText": "上一步",
+    "nextText": "下一步",
+    "showToc": true,
+    "tocButtonText": "目录",
+    "tocTitle": "目录"
+  },
+  "mobile": {
+    "breadcrumb": {
+      "text": "基于Flexus X实例快速搭建跨应用跨平台的AI记忆系统",
+      "url": ""
+    },
+    "linkUrl": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/quickly-build-a-cross-platform-ai-memory-system.html"
+  },
+  "shortcuts": {
+    "deployPage": {
+      "title": "包含云产品资源",
+      "items": [
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        }
+      ]
+    },
+    "finishPage": {
+      "description": "本次部署包含云服务产品资源",
+      "items": [
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        }
+      ]
+    },
+    "browserNewTab": {
+      "title": "相关云服务产品控制台快速入口",
+      "items": [
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        },
+        {
+          "icon": "",
+          "text": "",
+          "url": ""
+        }
+      ]
+    }
+  }
+}

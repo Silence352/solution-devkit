@@ -1,0 +1,7 @@
+name: accessing-obs-through-nginx
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  formal: accessing-obs-through-nginx-cn-north-4.tf.json
+  test: accessing-obs-through-nginx-cn-north-4-test.tf.json

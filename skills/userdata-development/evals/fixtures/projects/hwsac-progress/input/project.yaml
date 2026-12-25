@@ -1,0 +1,7 @@
+name: rag-app
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  - userdata/install-rag.sh
+  - user-data.txt

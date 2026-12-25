@@ -1,0 +1,6 @@
+interface:
+  display_name: "方案部署验证"
+  short_description: "上传 userdata 到私有 OBS 并验证 RFS 测试部署"
+  default_prompt: "使用 $solution-validation 通过私有 OBS 和 RFS 验证当前方案的 test Terraform。"
+policy:
+  allow_implicit_invocation: true

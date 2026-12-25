@@ -1,0 +1,9 @@
+{
+ "must_contain": [
+  "HWSAC_SCRIPT_FILE",
+  "HWSAC_LOG_FILE",
+  "HWSAC_SERVICE_URL",
+  "start.sh"
+ ],
+ "must_not_contain": []
+}

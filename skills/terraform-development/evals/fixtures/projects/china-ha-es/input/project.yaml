@@ -1,0 +1,7 @@
+name: building-a-high-availability-elasticsearch-cluster
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  formal: building-a-high-availability-elasticsearch-cluster-cn-north-4.tf.json
+  test: building-a-high-availability-elasticsearch-cluster-cn-north-4-test.tf.json

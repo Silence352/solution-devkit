@@ -1,0 +1,7 @@
+name: sqlbot-en
+site: international
+region: me-east-1
+language: en
+deliverables:
+  formal: sqlbot-en-me-east-1.tf.json
+  test: sqlbot-en-me-east-1-test.tf.json

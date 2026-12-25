@@ -1,0 +1,209 @@
+{
+  "seo": {
+    "title": "跨应用跨平台的AI记忆系统-华为云",
+    "keywords": "AI记忆系统,智能体,大语言模型",
+    "description": "使用华为云快速搭建跨应用、跨平台的 AI 记忆系统。"
+  },
+  "navigation": {
+    "title": "解决方案实践",
+    "items": [
+      {
+        "name": "快速搭建跨应用跨平台的AI记忆系统",
+        "url": "",
+        "isBlank": false
+      },
+      {
+        "name": "",
+        "url": "",
+        "isBlank": false
+      }
+    ]
+  },
+  "banner": {
+    "title": "快速搭建跨应用跨平台的AI记忆系统",
+    "titleMb": "快速搭建跨应用跨平台的AI记忆系统",
+    "description": "Mem0 是一个为大语言模型（LLM）设计的长期记忆系统，旨在解决传统 LLM 在多轮对话中记忆能力不足的问题，并提供可视化的记忆管理平台。",
+    "descriptionMb": "Mem0 是一个为大语言模型（LLM）设计的长期记忆系统，旨在解决传统 LLM 在多轮对话中记忆能力不足的问题，并提供可视化的记忆管理平台。",
+    "targetAudience": "AI应用开发 | 私有化记忆服务部署 | 跨会话的智能助手",
+    "buttons": [
+      {
+        "text": "开始部署",
+        "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html",
+        "target": "_blank",
+        "type": "primary",
+        "buttonMode": "link",
+        "dropdownItems": []
+      },
+      {
+        "text": "部署指南",
+        "link": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_01.html",
+        "target": "_blank",
+        "type": "secondary",
+        "buttonMode": "link",
+        "dropdownItems": []
+      }
+    ],
+    "buttonsMb": [
+      {
+        "text": "立即部署",
+        "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html",
+        "target": "_self",
+        "type": "primary",
+        "buttonMode": "link",
+        "dropdownItems": []
+      },
+      {
+        "text": "部署指南",
+        "link": "https://support.huaweicloud.com/intl/zh-cn/aims-aislt/aims_01.html",
+        "target": "_blank",
+        "type": "secondary",
+        "buttonMode": "link",
+        "dropdownItems": []
+      }
+    ]
+  },
+  "cards": {
+    "scene": [
+      {
+        "title": "长期记忆服务",
+        "description": "测试：你好你好",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/enterprise-cloud-based-office-desktop-solution.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "团队知识与经验",
+        "description": "将用户记忆和业务经验集中存储，供应用按用户、代理或运行范围检索。hi",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/e-commerce-seckill-big-promotion-database.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "私有化部署",
+        "description": "记忆数据保存在自己的华为云资源中，适合对数据安全和使用边界有要求的应用。",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/game-hosting-platform-based-on-gamebounce.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      }
+    ],
+    "advantages": [
+      {
+        "title": "开源记忆服务",
+        "description": "帮助智能体记住重要信息，让每次交流都接得上。",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/enterprise-cloud-based-office-desktop-solution.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "灵活的模型配置",
+        "description": "支持自定义模型，可根据实际需要选择合适的模型，让记忆更贴合使用场景。",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/e-commerce-seckill-big-promotion-database.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "开箱即用、极速部署",
+        "description": "一键轻松部署，分钟级完成云服务器的创建和服务部署，快速开始使用。",
+        "buttons": [
+          {
+            "text": "了解详情",
+            "link": "https://www.huaweicloud.com/solution/implementations/game-hosting-platform-based-on-gamebounce.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      }
+    ],
+    "extensions": [
+      {
+        "title": "快速搭建Dify-LLM应用开发平台",
+        "description": "开箱即用的低代码大模型应用开发平台",
+        "buttons": [
+          {
+            "text": "查看详情",
+            "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/bdadp.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "快速部署OpenClaw",
+        "description": "基于华为云Flexus云服务器X实例部署OpenClaw",
+        "buttons": [
+          {
+            "text": "查看详情",
+            "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/deploying-openclaw-agents.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      },
+      {
+        "title": "Hermes Agent，越用越聪明的智能体",
+        "description": "自主进化的智能数字员工",
+        "buttons": [
+          {
+            "text": "查看详情",
+            "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/deploying-hermes-agent.html",
+            "buttonMode": "link",
+            "dropdownItems": []
+          }
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "title": "架构与部署",
+    "tabs": [
+      {
+        "tabTitle": "Flexus X实例快速部署",
+        "image": "https://res-static.hc-cdn.cn/cloudbu-site/public/解决/网络拓扑图.png",
+        "descriptionTitle": "部署描述",
+        "description": "该解决方案基于Flexus云服务器X实例帮助您快速部署跨应用跨平台的AI记忆系统。 本方案的架构包括以下基础设施和云服务：",
+        "items": [
+          {
+            "title": "Flexus云服务器X实例：",
+            "description": "用于搭建跨应用跨平台的AI记忆系统服务。"
+          },
+          {
+            "title": "弹性公网IP EIP：",
+            "description": "提供访问公网和被公网访问能力。"
+          }
+        ],
+        "price": "",
+        "priceDescription": "以上费用按默认规格和1小时内运行时长估算，费用仅供参考。具体详见资源和成本规划，实际费用以结算账单为准。",
+        "duration": "",
+        "button": {
+          "text": "开始部署",
+          "link": "https://www.huaweicloud.com/intl/zh-cn/solution/implementations/quickly-build-a-cross-platform-ai-memory-system-deploy.html"
+        }
+      }
+    ]
+  }
+}

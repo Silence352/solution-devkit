@@ -1,0 +1,7 @@
+name: myapp-intl
+site: international
+region: ap-southeast-1
+language: zh
+deliverables:
+  - userdata/install-app.sh
+  - userdata/compose.yaml

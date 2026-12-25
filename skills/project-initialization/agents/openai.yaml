@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目初始化"
+  short_description: "使用最少信息创建华为云方案项目工作区"
+  default_prompt: "使用 $project-initialization 初始化一个华为云解决方案项目。"
+policy:
+  allow_implicit_invocation: true

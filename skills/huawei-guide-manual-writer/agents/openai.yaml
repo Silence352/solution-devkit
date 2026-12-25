@@ -1,0 +1,6 @@
+interface:
+  display_name: "华为云指导手册"
+  short_description: "根据架构文档生成可补充截图的华为云指导手册"
+  default_prompt: "使用 $huawei-guide-manual-writer 根据当前方案的 architecture.md 生成华为云指导手册。"
+policy:
+  allow_implicit_invocation: true

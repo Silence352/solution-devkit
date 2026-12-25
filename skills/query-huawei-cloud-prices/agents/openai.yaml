@@ -1,0 +1,6 @@
+interface:
+  display_name: "华为云价格查询"
+  short_description: "查询架构成本规划所需的华为云参考报价"
+  default_prompt: "使用 $query-huawei-cloud-prices 查询当前方案的华为云参考报价。"
+policy:
+  allow_implicit_invocation: true

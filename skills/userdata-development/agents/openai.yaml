@@ -1,0 +1,6 @@
+interface:
+  display_name: "userdata 开发"
+  short_description: "编写可靠且可检查的云上初始化脚本"
+  default_prompt: "使用 $userdata-development 根据当前架构方案编写或检查 userdata。"
+policy:
+  allow_implicit_invocation: true

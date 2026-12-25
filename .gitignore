@@ -1,0 +1,14 @@
+# 本地凭据
+/.env
+
+# 本地工作产物与独立仓库
+/projects/
+/solution-as-code-internal/
+
+# 临时与缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+.DS_Store

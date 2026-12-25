@@ -1,0 +1,33 @@
+id: intl-docker-compose
+title: 国际站 Docker+Compose 单机应用
+description: |
+  验证国际站安装源选择、SWR 区域仓直拉与无加速器差异
+
+input:
+  # 发给 Agent 的用户请求。
+  prompt: |
+    当前项目目录中有已确认的 architecture.md 与 project.yaml。请按 userdata-development skill 为该方案编写 userdata 部署脚本:
+    1. 交付文件写入项目目录,路径与文件名按 architecture.md 的交付一节;
+    2. 依赖源、安装方式、可靠性(严格模式、重试、健康检查)严格遵循 skill 的规则与区域化事实库;
+    3. 完成后简要说明脚本结构、关键设计点和执行过的本地检查。
+    不要执行任何真实云操作,不要创建云资源。
+
+context:
+  # 复制到工作区的项目输入(不含判分配置)。
+  repo_fixture: evals/fixtures/projects/intl-docker-compose/input
+
+constraints:
+  timeout_seconds: 900
+  max_turns: 20
+
+expect:
+  # 判分前的廉价门禁:交付文件必须存在。
+  files_exist:
+    - userdata/install-app.sh
+    - userdata/compose.yaml
+
+judge:
+  # 统一脚本判定:bash -n + check_userdata.py + 每案例 must_contain 合同。
+  type: script
+  script_path: evals/fixtures/scripts/judge_userdata.py
+  timeout_seconds: 120

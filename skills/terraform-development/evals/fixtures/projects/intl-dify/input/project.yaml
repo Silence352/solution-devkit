@@ -1,0 +1,7 @@
+name: building-a-dify-llm-application-development-platform
+site: international
+region: ap-southeast-1
+language: en
+deliverables:
+  formal: building-a-dify-llm-application-development-platform-ap-southeast-1.tf.json
+  test: building-a-dify-llm-application-development-platform-ap-southeast-1-test.tf.json

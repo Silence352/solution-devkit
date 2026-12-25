@@ -1,0 +1,7 @@
+name: build-a-highly-available-RabbitMQ-cluster
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  formal: build-a-highly-available-RabbitMQ-cluster-cn-north-4.tf.json
+  test: build-a-highly-available-RabbitMQ-cluster-cn-north-4-test.tf.json

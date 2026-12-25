@@ -1,0 +1,7 @@
+name: serverless-alert-notifier
+site: china
+region: cn-north-4
+language: zh
+deliverables:
+  formal: serverless-alert-notifier-cn-north-4.tf.json
+  test: serverless-alert-notifier-cn-north-4-test.tf.json

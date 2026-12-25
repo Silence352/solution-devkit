@@ -1,0 +1,8 @@
+{
+ "must_contain": [
+  "ollama",
+  "systemctl",
+  "11434"
+ ],
+ "must_not_contain": []
+}

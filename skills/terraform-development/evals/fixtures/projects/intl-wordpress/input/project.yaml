@@ -1,0 +1,7 @@
+name: build-a-personal-website-based-on-wordpress
+site: international
+region: tr-west-1
+language: en
+deliverables:
+  formal: build-a-personal-website-based-on-wordpress-tr-west-1.tf.json
+  test: build-a-personal-website-based-on-wordpress-tr-west-1-test.tf.json

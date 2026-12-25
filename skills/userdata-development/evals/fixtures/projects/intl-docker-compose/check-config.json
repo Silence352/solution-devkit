@@ -1,0 +1,9 @@
+{
+ "must_contain": [
+  "get.docker.com",
+  "compose"
+ ],
+ "must_not_contain": [
+  "registry-mirrors"
+ ]
+}
