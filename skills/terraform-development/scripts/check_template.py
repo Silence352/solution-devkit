@@ -2,7 +2,7 @@
 """Production-grade checks for SAC Terraform templates (HCL .tf primary; .tf.json legacy).
 
 Usage:
-  python3 check_template.py FILE... [--formal|--test]
+  python3 check_template.py FILE_OR_MODULE... [--formal|--test]
   python3 check_template.py --pair FORMAL TEST
 
 Rules distilled from the skill's terraform-development references
@@ -13,6 +13,8 @@ Exit code 0 = all hard checks pass; 1 = at least one FAIL.
 WARN lines do not affect the exit code but must be reviewed.
 """
 import argparse, json, os, re, sys
+from io import StringIO
+from pathlib import Path
 
 KNOWN_REGIONS = {
     "cn-north-4", "cn-east-3", "cn-south-1", "cn-southwest-2",
@@ -23,9 +25,16 @@ KNOWN_REGIONS = {
 KNOWN_TOP_KEYS = {"terraform", "provider", "variable", "data", "local", "locals", "resource", "output"}
 PROVIDER_SOURCE = "huawei.com/provider/huaweicloud"
 FORMAL_PLACEHOLDER_RE = re.compile(r"^[\w.-]+\.sh$")
+SCRIPT_PLACEHOLDER_RE = re.compile(r"\{\{([\w.-]+)\}\}")
 TEST_PLACEHOLDER = "userdata_url"
 PRE_SIGNED_MARKERS = ("X-Amz-", "AccessKeyId=", "Signature=", "Expires=")
 KNOWN_TYPOS = ("bss-inti.", "bss-inte.", "dns.ame-")
+# https://support.huaweicloud.com/intl/en-us/tr-aos/rf_05_0028.html
+RFS_UNSUPPORTED_FUNCTIONS = {
+    "abspath", "basename", "dirname", "file", "filebase64", "filebase64sha256",
+    "filebase64sha512", "fileexists", "fileset", "filemd5", "filesha1",
+    "filesha256", "filesha512", "pathexpand", "templatefile",
+}
 
 class Report:
     def __init__(self, name):
@@ -45,9 +54,6 @@ def walk(node, path=""):
             yield from walk(v, f"{path}[{i}]")
     else:
         yield path, node
-
-def is_hcl(path):
-    return path.endswith(".tf")
 
 _HCL_NOISE = ("__is_block__", "__start_line__", "__end_line__", "__comments__")
 
@@ -85,32 +91,54 @@ def _clean(v):
         return v[1:-1]
     return v
 
-def hcl_to_json(path):
-    """HCL .tf -> tf.json-equivalent dict (python-hcl2)."""
+def hcl_files(path):
+    """List HCL inputs for a file or the root of a split HCL module."""
+    p = Path(path)
+    if p.is_dir():
+        files = sorted(f for f in p.iterdir() if f.is_file() and not f.name.startswith("."))
+        if any(f.name.endswith((".tf.json", "_override.tf")) or f.name == "override.tf" for f in files):
+            raise ValueError("module checks support .tf files without Terraform overrides")
+        sources = [f for f in files if f.suffix == ".tf"]
+        if not sources:
+            raise ValueError("no .tf files in module root")
+        return sources
+    return [p] if p.suffix == ".tf" else []
+
+
+def read_hcl(files):
+    """Parse HCL into the dictionary used by checks and find RFS-incompatible calls."""
     try:
         import hcl2
     except ImportError as e:
         raise ValueError("python-hcl2 not installed (pip install python-hcl2)") from e
-    with open(path, encoding="utf-8") as f:
-        d = hcl2.load(f)
+    source = "\n".join(f.read_text(encoding="utf-8") for f in files)
+    tree = hcl2.parse(StringIO(source))
+    calls = {str(node.children[0].children[0]) for node in tree.find_data("function_call")}
+    d = hcl2.transform(tree)
     d.pop("__comments__", None)
-    return _clean(d)
+    return _clean(d), sorted(RFS_UNSUPPORTED_FUNCTIONS & calls)
 
 def load(path):
-    if is_hcl(path):
-        return hcl_to_json(path)
+    sources = hcl_files(path)
+    if sources:
+        return read_hcl(sources)[0]
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 def check_single(path, mode):
     r = Report(path)
-    if is_hcl(path):
-        import subprocess
-        fmt = subprocess.run(["terraform", "fmt", "-check", path], capture_output=True, text=True)
-        if fmt.returncode != 0:
-            r.fail(f"terraform fmt -check failed for {path}; run terraform fmt to fix")
     try:
-        d = load(path)
+        sources = hcl_files(path)
+        if sources:
+            import subprocess
+            fmt = subprocess.run(["terraform", "fmt", "-check", path], capture_output=True, text=True)
+            if fmt.returncode != 0:
+                r.fail(f"terraform fmt -check failed for {path}; run terraform fmt to fix")
+            d, unsupported = read_hcl(sources)
+            for function in unsupported:
+                r.fail(f"RFS prohibits Terraform function {function}()")
+        else:
+            d = load(path)
     except Exception as e:
         r.fail(f"parse error: {e}")
         return r
@@ -266,7 +294,7 @@ def check_single(path, mode):
             if isinstance(body, dict) and isinstance(body.get("user_data"), str):
                 user_data_blobs.append(f"{rtype}.{rname}")
                 ud = body["user_data"]
-                ph = re.findall(r"\{\{([\w.]+)\}\}", ud)
+                ph = SCRIPT_PLACEHOLDER_RE.findall(ud)
                 if mode == "formal":
                     bad = [x for x in ph if not FORMAL_PLACEHOLDER_RE.fullmatch(x)]
                 elif mode == "test":
@@ -286,10 +314,10 @@ def check_single(path, mode):
             r.fail(f"presigned URL marker {marker!r} found in template")
 
     # --- .tf comment rule (for stray HCL files) ---
-    if path.endswith(".tf"):
-        src = open(path, encoding="utf-8").read()
+    for src_path in sources:
+        src = src_path.read_text(encoding="utf-8")
         if src.lstrip().startswith("#!"):
-            r.fail(".tf template must not start with a shebang; shebang belongs inside user_data only")
+            r.fail(f"{src_path.name} must not start with a shebang; shebang belongs inside user_data only")
         n = sum(1 for line in src.splitlines()
                 if line.lstrip().startswith("#") and not line.lstrip().startswith("#!"))
         if n > 30:
@@ -297,11 +325,16 @@ def check_single(path, mode):
 
     return r
 
-def normalize(d):
+def normalize(d, mode):
     """Mask allowed dual-version differences before comparing."""
     s = json.dumps(d, ensure_ascii=False, sort_keys=True)
-    s = re.sub(r"\{\{install[-\w]*\.sh\}\}", "{{SCRIPT_URL}}", s) \
-        .replace("{{userdata_url}}", "{{SCRIPT_URL}}")
+    if mode == "formal":
+        s = SCRIPT_PLACEHOLDER_RE.sub(
+            lambda match: "{{SCRIPT_URL}}" if FORMAL_PLACEHOLDER_RE.fullmatch(match[1]) else match[0],
+            s,
+        )
+    else:
+        s = s.replace("{{userdata_url}}", "{{SCRIPT_URL}}")
     return json.loads(s)
 
 def diff_paths(a, b, path=""):
@@ -326,9 +359,9 @@ def check_pair(formal_path, test_path):
     try:
         f, t = load(formal_path), load(test_path)
     except Exception as e:
-        r.fail(f"JSON parse error: {e}")
+        r.fail(f"template parse error: {e}")
         return r
-    diffs = diff_paths(normalize(f), normalize(t))
+    diffs = diff_paths(normalize(f, "formal"), normalize(t, "test"))
     allowed, violations = [], []
     for dp in diffs:
         if re.search(r"\.huaweicloud_networking_secgroup_rule\.[^.]+\.remote_ip_prefix", dp):

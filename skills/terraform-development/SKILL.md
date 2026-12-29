@@ -20,6 +20,8 @@ metadata:
 5. 检查两版的资源定义、业务参数、Provider 参数、应用部署合同、观测能力和输出保持一致，差异仅限入方向来源和安装脚本地址形式。
 6. 对项目内 Terraform 文件执行 `terraform fmt -check -recursive`（HCL 文件 fmt 生效），运行 [scripts/check_template.py](scripts/check_template.py) 做结构与双版本一致性检查——正式版与测试版用 `--pair` 核对，仅允许入方向来源和安装脚本地址两处差异——并根据现有环境运行可用的本地校验（Provider 可用时 `terraform validate`）。记录未执行的检查和原因。
 
+检查器支持单文件和由多个 `.tf` 组成的模块目录。对模块传入根目录，检查器会合读该目录中的 HCL 文件，不递归扫描子模块。使用 `--formal` 和 `--test` 做单版检查，识别 [RFS 禁用的 Terraform 函数](https://support.huaweicloud.com/intl/en-us/tr-aos/rf_05_0028.html)，例如 `file()`、`filebase64()` 和 `templatefile()`。需要传递 Compose 等启动配置时，可由同一份自包含安装脚本生成。
+
 ## 编写要求
 
 - Terraform 资源和变量对应已确认的架构方案，不自行添加未经确认的服务。
@@ -49,4 +51,4 @@ metadata:
 
 本 Skill 负责 Terraform 实现，不执行真实云资源创建。测试版的存在不代表已经完成云端部署测试。
 
-真实部署验证使用 `skills/solution-validation/SKILL.md`。验证流程会在运行时将私有 OBS 共享链接注入临时测试模板，不修改仓库中的 test Terraform。
+真实部署验证使用 `skills/solution-validation/SKILL.md`。私有 OBS 共享链接通过敏感变量传入，不写进发送给 RFS 的模板。模板中可保留 `{{userdata_url}}` 作为待替换的变量默认标记，部署时通过加密的变量覆盖它。
