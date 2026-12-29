@@ -82,7 +82,8 @@ locals {
         script = """\nlocals { user_data = "wget '{{%s}}'" }\n"""
         formal = self.module("formal", script % "install-formal.sh")
         test = self.module("test", script % "install-test.sh")
-        self.assertTrue(check_template.check_pair(formal, test).fails)
+        result = check_template.check_pair(formal, test)
+        self.assertTrue(any("dual-version violation" in message for message in result.fails))
 
     def test_rejects_override_in_split_module(self):
         module = self.module("formal", "")

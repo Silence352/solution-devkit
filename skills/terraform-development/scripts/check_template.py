@@ -112,9 +112,13 @@ def read_hcl(files):
     except ImportError as e:
         raise ValueError("python-hcl2 not installed (pip install python-hcl2)") from e
     source = "\n".join(f.read_text(encoding="utf-8") for f in files)
-    tree = hcl2.parse(StringIO(source))
+    # python-hcl2 8 separated its raw Lark tree and its typed tree.
+    parse_tree = getattr(hcl2, "parse_to_tree", hcl2.parse)
+    tree = parse_tree(StringIO(source))
     calls = {str(node.children[0].children[0]) for node in tree.find_data("function_call")}
     d = hcl2.transform(tree)
+    if hasattr(hcl2, "serialize"):
+        d = hcl2.serialize(d)
     d.pop("__comments__", None)
     return _clean(d), sorted(RFS_UNSUPPORTED_FUNCTIONS & calls)
 
