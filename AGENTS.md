@@ -1,5 +1,9 @@
 # Repository Guidelines
 
+## n8n Quickstart 任务
+
+任务明确采用 n8n Quickstart 时优先遵循 [Quickstart 接入约定](QUICKSTART.md)。此时下列独立工程的目录、云上操作和发布流程不适用。
+
 ## 目录与职责
 
 - `skills/<skill-name>/SKILL.md` 是各任务入口。维护配套的 `references/`、`scripts/` 和 `agents/openai.yaml` 时，同步核对入口中的路径。页面 JSON 模板和示例位于 `skills/solution-page-skill/templates/` 和 `examples/`。
