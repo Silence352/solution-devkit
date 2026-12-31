@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quickstart 方案审查"
+  short_description: "云测前核对 RFS 与初始化脚本的部署约定，云测后复核交付内容及测试证据"
+  default_prompt: "使用 $solution-code-review 对当前方案候选提交做只读审查。"

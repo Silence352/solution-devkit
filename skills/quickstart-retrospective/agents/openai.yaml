@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quickstart 研发复盘"
+  short_description: "从方案研发、验证与发布记录提取可复现的共性经验和 DevKit 改进建议"
+  default_prompt: "使用 $quickstart-retrospective 复盘本次方案任务，区分项目结论与可复用改进。"

@@ -28,3 +28,9 @@ DevKit 面向独立负责方案开发的工程师，首要目标是缩短新方�
 ## 上线交付
 
 交付 Terraform 双版本、userdata、指导手册、验证结论和生产 OBS 链接。中国站与国际站分别交付各自目录下的 Terraform、userdata、手册与页面 JSON。指导手册写完后，按上线目标在站点目录的 `pages/` 下生成详情页和部署页 JSON，供 Chrome/Edge 的页面模板快速编辑器 v1.3 导入。页面使用已确认的架构图和部署入口配置，部署页 `templateUrl` 使用已确认的生产模板链接。指导手册的截图保留图注与补图位置，由用户补充。 [页面构建 Skill](skills/solution-page-skill/SKILL.md) · [编辑器 JSON 格式](skills/solution-page-skill/references/editor-json-format.md)
+
+## Quickstart 任务复盘
+
+任务交付或终止后，使用[研发复盘 Skill](skills/quickstart-retrospective/SKILL.md)整理项目经验和 DevKit 改进候选。
+
+[Quickstart 工作流适配和角色边界](QUICKSTART.md) · [独立方案审查](skills/solution-code-review/SKILL.md)
